@@ -1,0 +1,99 @@
+﻿@page
+@model CLDV6212_POE.Pages.AdminOrdersModel
+@{
+    ViewData["Title"] = "Admin Orders - ABC Retail";
+}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Admin Orders - ABC Retail</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Admin Orders</h1>
+
+    <!-- Orders Table -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Partition Key</th>
+                    <th>Row Key</th>
+                    <th>Timestamp</th>
+                    <th>Product ID</th>
+                    <th>Customer ID</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Orders != null && Model.Orders.Count > 0)
+                {
+                    foreach (var order in Model.Orders)
+                    {
+                        <tr>
+                            <td>@order.PartitionKey</td>
+                            <td>@order.RowKey</td>
+                            <td>@order.Timestamp</td>
+                            <td>@order.ProductID</td>
+                            <td>@order.CustomerID</td>
+                            <td>@order.Quantity</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">No orders found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Send Message Section -->
+    <div class="mt-5">
+        <h2 class="mb-3">Send Message</h2>
+
+        <form method="post" class="needs-validation" novalidate>
+            <div class="mb-3">
+                <label for="message" class="form-label">Message:</label>
+                <input type="text" id="message" asp-for="Message" class="form-control" placeholder="Enter your message here" required />
+                <div class="invalid-feedback">
+                    Please enter a message.
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+
+        @if (Model.MessageSent)
+        {
+            <div class="alert alert-success mt-3" role="alert">
+                Message sent successfully!
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}

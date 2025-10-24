@@ -1,0 +1,581 @@
+﻿@page
+@model CLDV6212_POE.Pages.ProductModel
+@{
+}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Products - ABC Retail</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-grid.rtl.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-reboot.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-reboot.rtl.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-utilities.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap-utilities.rtl.min.css" rel="stylesheet" />
+
+    <!-- Additional CSS -->
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css?h=2ef8dee5f11530c7b88bfc37301e4638">
+    <link rel="stylesheet" href="https://cdn.reflowhq.com/v2/toolkit.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800&amp;display=swap">
+</head>
+
+<body>
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row mb-4 mb-lg-5">
+                <div class="col-md-8 col-xl-6 text-center mx-auto">
+                    <h2 class="fw-bold">Products</h2>
+                    <p class="text-muted">Your destination home for stylish elegance</p>
+                </div>
+            </div>
+
+            <!-- Filter -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label for="productTypeFilter" class="form-label fw-bold">Filter by Product Type:</label>
+                    <select id="productTypeFilter" class="form-select" onchange="applyFilters()">
+                        <option value="all">All Types</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="kitchenware">Kitchenware</option>
+                        <option value="home-decor">Home Decor</option>
+                        <option value="bed-bath">Bed & Bath</option>
+                    </select>
+                    <!--(Bootstrapstudio.io, 2020)-->
+                </div>
+                <div class="col-md-4">
+                    <label for="priceRangeFilter" class="form-label fw-bold">Filter by Price:</label>
+                    <input type="range" class="form-range" id="priceRangeFilter" min="0" max="15000" step="50" oninput="updatePriceLabel(this.value)" onchange="applyFilters()">
+                    <div class="d-flex justify-content-between">
+                        <span>R0</span>
+                        <span id="priceRangeLabel">R1000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Section -->
+            <!-- Furniture -->
+            <div class="row mx-auto">
+                <!--(Bootstrapstudio.io, 2020)-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="8999">
+                    <div class="card">
+                        <img src="~/img/furniture/a stylish japandi-style bedroom.jpeg" class="card-img-top img-fluid" alt="Sofa">
+                        <div class="card-body">
+                            <h5 class="card-title">Modern Bed</h5>
+                            <p class="card-text">A stylish and comfortable bed perfect for sleeping on.</p>
+                            <p class="card-text"><strong>Category:</strong>Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R8999</p>
+                            <button class="btn btn-primary" onclick="addToCart('Modern Sofa')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--(Bootstrapstudio.io, 2020)-->
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="4199">
+                    <div class="card">
+                        <img src="~/img/furniture/anton 6-drawer dresser (62_).jpeg" class="card-img-top img-fluid" alt="Mixer">
+                        <div class="card-body">
+                            <h5 class="card-title">Anton 6-drawer dresser</h5>
+                            <p class="card-text">A powerful dresser that fits all your stylish clothing.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R4199</p>
+                            <button class="btn btn-primary" onclick="addToCart('Anton 6-drawer dresser')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--(W3Schools, 2022)-->
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="4599">
+                    <div class="card">
+                        <img src="~/img/furniture/wooden nightstand.jpeg" class="card-img-top img-fluid" alt="Farmhouse 3-Drawer Dresser">
+                        <div class="card-body">
+                            <h5 class="card-title">Farmhouse 3-Drawer Dresser</h5>
+                            <p class="card-text">A rustic 3-drawer dresser with a natural wood finish.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R4599</p>
+                            <button class="btn btn-primary" onclick="addToCart('Farmhouse 3-Drawer Dresser')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="2299">
+                    <div class="card">
+                        <img src="~/img/furniture/discovering honest danish design by woud.jpeg" /> class="card-img-top img-fluid" alt="Danish Design Wall Display">
+                        <div class="card-body">
+                            <h5 class="card-title">Danish Coffee table</h5>
+                            <p class="card-text">Elegant coffee table with storage.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R2299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Danish Coffee table')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="7599">
+                    <div class="card">
+                        <img src="~/img/furniture/light & bright_ 38 scandinavian kitchen ideas for 2024.jpeg" class="card-img-top img-fluid" alt="Scandinavian Dining Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Scandinavian Bar Stool Set</h5>
+                            <p class="card-text">A sleek and modern bar stool set with Scandinavian design elements.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R7599</p>
+                            <button class="btn btn-primary" onclick="addToCart('Scandinavian Bar Stool Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--(Bootstrapstudio.io, 2020)-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="12999">
+                    <div class="card">
+                        <img src="~/img/furniture/small dining room _ home ideas.jpeg" class="card-img-top img-fluid" alt="Rustic Decorative Cushion">
+                        <div class="card-body">
+                            <h5 class="card-title">Rustic Dining Set</h5>
+                            <p class="card-text">A cozy dining set with rustic charm.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R12999</p>
+                            <button class="btn btn-primary" onclick="addToCart('Rustic Dining Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="3299">
+                    <div class="card">
+                        <img src="~/img/furniture/solstice coffee table (44_–50_).jpeg" class="card-img-top img-fluid" alt="Solstice Coffee Table">
+                        <div class="card-body">
+                            <h5 class="card-title">Solstice Coffee Table</h5>
+                            <p class="card-text">A stylish coffee table perfect for your living room.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R3299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Solstice Coffee Table')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--(Bootstrapstudio.io, 2020)-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="12999">
+                    <div class="card">
+                        <img src="~/img/furniture/timber olio green sofa.jpeg" class="card-img-top img-fluid" alt="Green Timber Sofa">
+                        <div class="card-body">
+                            <h5 class="card-title">Green Timber Sofa</h5>
+                            <p class="card-text">A luxurious green sofa made from high-quality timber.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R12999</p>
+                            <button class="btn btn-primary" onclick="addToCart('Green Timber Sofa')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="furniture" data-product-price="2599">
+                    <div class="card">
+                        <img src="~/img/furniture/volume round storage drum coffee table (36_).jpeg" class="card-img-top img-fluid" alt="Round Storage Coffee Table">
+                        <div class="card-body">
+                            <h5 class="card-title">Round Storage Coffee Table</h5>
+                            <p class="card-text">A versatile coffee table with storage capabilities.</p>
+                            <p class="card-text"><strong>Category:</strong> Furniture</p>
+                            <p class="card-text"><strong>Price:</strong> R2599</p>
+                            <button class="btn btn-primary" onclick="addToCart('Round Storage Coffee Table')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bed & Bath -->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="499">
+                    <div class="card">
+                        <img src="~/img/bed & bath/better homes & gardens american made towels.jpeg" class="card-img-top img-fluid" alt="American Made Towels">
+                        <div class="card-body">
+                            <h5 class="card-title">Rich Blue Towel set</h5>
+                            <p class="card-text">Luxurious and highly absorbent towels, made with premium cotton for ultimate softness.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R499</p>
+                            <button class="btn btn-primary" onclick="addToCart('American Made Towels')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--(Bootstrapstudio.io, 2020)-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="299">
+                    <div class="card">
+                        <img src="~/img/bed & bath/cream cross cushion cover - cream.jpeg" class="card-img-top img-fluid" alt="Cream Cross Cushion Cover">
+                        <div class="card-body">
+                            <h5 class="card-title">Cream Cross Cushion Cover</h5>
+                            <p class="card-text">Elegant and soft cushion cover with a cream cross design, perfect for a cozy touch.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Cream Cross Cushion Cover')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="1299">
+                    <div class="card">
+                        <img src="~/img/bed & bath/double-sided pine green and white&gray stripe duvet cover.jpeg" alt="Pine Green & Stripe Duvet Cover">
+                        <div class="card-body">
+                            <h5 class="card-title">Green & Stripe Duvet Cover</h5>
+                            <p class="card-text">Double-sided duvet cover featuring a chic pine green and white & gray stripe pattern.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R1299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Pine Green & Stripe Duvet Cover')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="499">
+                    <div class="card">
+                        <img src="~/img/bed & bath/island cushion cover _ 50x30cm _ preorder.jpeg" class="card-img-top img-fluid" alt="Island Cushion Cover">
+                        <div class="card-body">
+                            <h5 class="card-title">Island Cushion Cover Set</h5>
+                            <p class="card-text">Stylish and durable cushion cover with an island-inspired design, available for pre-order.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R499</p>
+                            <button class="btn btn-primary" onclick="addToCart('Island Cushion Cover')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="799">
+                    <div class="card">
+                        <img src="~/img/bed & bath/knitted nordic sofa blanket - soft wool blend bed end towel for hotel bedroom decor - 11 _ 130x240cm.jpeg" class="card-img-top img-fluid" alt="Nordic Sofa Blanket">
+                        <div class="card-body">
+                            <h5 class="card-title">Nordic Sofa Throw</h5>
+                            <p class="card-text">Soft wool blend throw with a Nordic design, perfect for adding warmth and style to any room.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R799</p>
+                            <button class="btn btn-primary" onclick="addToCart('Nordic Sofa Blanket')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="799">
+                    <div class="card">
+                        <img src="~/img/bed & bath/knitted pineapple grid throw blanket - nordic sofa blanket for home decor - 8 _ 150x240cm.jpeg" class="card-img-top img-fluid" alt="Pineapple Grid Throw Blanket">
+                        <div class="card-body">
+                            <h5 class="card-title">Pine Grid Throw </h5>
+                            <p class="card-text">Cozy throw with a unique pine grid pattern, perfect for home decor or lounging.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R799</p>
+                            <button class="btn btn-primary" onclick="addToCart('Pineapple Grid Throw Blanket')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="1499">
+                    <div class="card">
+                        <img src="~/img/bed & bath/latte linen duvet cover set (3 pcs) - au _ king + standard pillowcases.jpeg" class="card-img-top img-fluid" alt="Latte Linen Duvet Cover Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Latte Linen Duvet Cover Set</h5>
+                            <p class="card-text">Luxurious 3-piece duvet cover set made from 100% French flax linen, offering comfort and elegance.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R1499</p>
+                            <button class="btn btn-primary" onclick="addToCart('Latte Linen Duvet Cover Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="1299">
+                    <div class="card">
+                        <img src="~/img/bed & bath/Nordic Classic Stripe Pattern .jpeg" class="card-img-top img-fluid" alt="Nordic Stripe Bedding Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Nordic Stripe Bedding Set</h5>
+                            <p class="card-text">Modern Boho-inspired bedding set with classic stripe patterns, made from soft and durable cotton.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R1299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Nordic Stripe Bedding Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="699">
+                    <div class="card">
+                        <img src="~/img/bed & bath/pampa cushion.jpeg" class="card-img-top img-fluid" alt="Pampa Cushion">
+                        <div class="card-body">
+                            <h5 class="card-title">Pampa Cushion Set</h5>
+                            <p class="card-text">Handcrafted cushion with a bohemian design, perfect for adding a stylish touch to any room.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R699</p>
+                            <button class="btn btn-primary" onclick="addToCart('Pampa Cushion')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <!--
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="1199">
+                    <div class="card">
+                        <img src="~/img/bed & bath/sand - duvet cover + pillow cases _ 100% french flax linen - [pre-order] king (shipping eta between_ october 28th - november 11th) _ sand.jpeg" class="card-img-top img-fluid" alt="Sand Duvet Cover Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Sand Duvet Cover Set</h5>
+                            <p class="card-text">Elegant king-sized duvet cover set made from 100% French flax linen in a calming sand color. Pre-order now for delivery between October 28th and November 11th.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R1199</p>
+                            <button class="btn btn-primary" onclick="addToCart('Sand Duvet Cover Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="bed-bath" data-product-price="599">
+                    <div class="card">
+                        <img src="~/img/bed & bath/slowtide dawn bath towel collection.jpeg" class="card-img-top img-fluid" alt="Slowtide Dawn Bath Towel Collection">
+                        <div class="card-body">
+                            <h5 class="card-title">Slowtide Dawn Bath Towel Collection</h5>
+                            <p class="card-text">Premium bath towel collection with a beautiful dawn-inspired design, crafted from soft and absorbent materials for everyday luxury.</p>
+                            <p class="card-text"><strong>Category:</strong> Bed & Bath</p>
+                            <p class="card-text"><strong>Price:</strong> R599</p>
+                            <button class="btn btn-primary" onclick="addToCart('Slowtide Dawn Bath Towel Collection')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--home decor-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="1299">
+                    <div class="card">
+                        <img src="~/img/home decor/adobe rattan planters.jpeg" class="card-img-top img-fluid" alt="Adobe Rattan Planters">
+                        <div class="card-body">
+                            <h5 class="card-title">Adobe Rattan Planters</h5>
+                            <p class="card-text">Beautiful rattan planters perfect for your indoor plants.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R1299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Adobe Rattan Planters')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="399">
+                    <div class="card">
+                        <img src="~/img/home decor/bohovase.jpeg" class="card-img-top img-fluid" alt="Boho Vase">
+                        <div class="card-body">
+                            <h5 class="card-title">Boho Vase</h5>
+                            <p class="card-text">A stylish vase that adds a bohemian touch to your space.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R399</p>
+                            <button class="btn btn-primary" onclick="addToCart('Boho Vase')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="399">
+                    <div class="card">
+                        <img src="~/img/home decor/foundations glass candleholders.jpeg" class="card-img-top img-fluid" alt="Foundations Glass Candleholders">
+                        <div class="card-body">
+                            <h5 class="card-title">Foundations Glass Candleholders</h5>
+                            <p class="card-text">Elegant glass candleholders that add a touch of sophistication.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R399</p>
+                            <!--(Edidiong, 2024)-->
+                            <button class="btn btn-primary" onclick="addToCart('Foundations Glass Candleholders')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="499">
+                    <div class="card">
+                        <img src="~/img/home decor/green block lamp.jpeg" class="card-img-top img-fluid" alt="Green Block Lamp">
+                        <div class="card-body">
+                            <h5 class="card-title">Green Block Lamp</h5>
+                            <p class="card-text">A modern lamp with a striking green block design.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R499</p>
+                            <button class="btn btn-primary" onclick="addToCart('Green Block Lamp')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="1899">
+                    <div class="card">
+                        <img src="~/img/home decor/hannah myers.jpeg" class="card-img-top img-fluid" alt="Hannah Myers Artwork">
+                        <div class="card-body">
+                            <h5 class="card-title">Hannah Myers Artwork</h5>
+                            <p class="card-text">Original artwork by Hannah Myers, perfect for any room.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R1899</p>
+                            <!--(Edidiong, 2024)-->
+                            <button class="btn btn-primary" onclick="addToCart('Hannah Myers Artwork')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="999">
+                    <div class="card">
+                        <img src="~/img/home decor/nordic style straw-rattan wall decor.jpeg" class="card-img-top img-fluid" alt="Nordic Style Straw-Rattan Wall Decor">
+                        <div class="card-body">
+                            <h5 class="card-title">Nordic Style Straw-Rattan Wall Decor</h5>
+                            <p class="card-text">Add a rustic touch with this Nordic-style wall decor.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R999</p>
+                            <button class="btn btn-primary" onclick="addToCart('Nordic Style Straw-Rattan Wall Decor')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="home-decor" data-product-price="599">
+                    <div class="card">
+                        <img src="~/img/home decor/stella rattan table lamp.jpeg" class="card-img-top img-fluid" alt="Stella Rattan Table Lamp">
+                        <div class="card-body">
+                            <h5 class="card-title">Stella Rattan Table Lamp</h5>
+                            <p class="card-text">A chic rattan table lamp that enhances any room.</p>
+                            <p class="card-text"><strong>Category:</strong> Home Decor</p>
+                            <p class="card-text"><strong>Price:</strong> R599</p>
+                            <button class="btn btn-primary" onclick="addToCart('Stella Rattan Table Lamp')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--kitchenware-->
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="299">
+                    <div class="card">
+                        <img src="~/img/kitchenware/be home measuring cups with handle.jpeg" class="card-img-top img-fluid" alt="Be Home Measuring Cups with Handle">
+                        <div class="card-body">
+                            <h5 class="card-title">Wooden Measuring Cups</h5>
+                            <p class="card-text">A stylish set of measuring cups with ergonomic handles.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R299</p>
+                            <button class="btn btn-primary" onclick="addToCart('Be Home Measuring Cups with Handle')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="80">
+                    <div class="card">
+                        <img src="~/img/kitchenware/ceramics.jpeg" class="card-img-top img-fluid" alt="Ceramic Dinner Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Ceramic Mug</h5>
+                            <p class="card-text">A beautifully crafted ceramic coffee mug.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R80</p>
+                            <button class="btn btn-primary" onclick="addToCart('Ceramic Dinner Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="399">
+                    <div class="card">
+                        <img src="~/img/kitchenware/chic colored cocktail glasses.jpeg" class="card-img-top img-fluid" alt="Chic Colored Cocktail Glasses">
+                        <div class="card-body">
+                            <h5 class="card-title">Chic Colored Cocktail Glasses</h5>
+                            <p class="card-text">A set of vibrant cocktail glasses perfect for any occasion.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R399</p>
+                            <button class="btn btn-primary" onclick="addToCart('Chic Colored Cocktail Glasses')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="2000">
+                    <div class="card">
+                        <img src="~/img/kitchenware/cookware_ best cookware, pots & pans _ crate & barrel.jpeg" class="card-img-top img-fluid" alt="Premium Cookware Set">
+                        <div class="card-body">
+                            <h5 class="card-title">Premium Cookware Set</h5>
+                            <p class="card-text">A high-quality cookware set including pots and pans.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R2000</p>
+                            <button class="btn btn-primary" onclick="addToCart('Premium Cookware Set')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="799">
+                    <div class="card">
+                        <img src="~/img/kitchenware/denby studio grey dinnerware collection - macy's.jpeg" class="card-img-top img-fluid" alt="Denby Studio Grey Dinnerware">
+                        <div class="card-body">
+                            <h5 class="card-title">Denby Studio Grey Dinnerware</h5>
+                            <p class="card-text">A stylish and modern grey dinnerware collection.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R799</p>
+                            <button class="btn btn-primary" onclick="addToCart('Denby Studio Grey Dinnerware')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="499">
+                    <div class="card">
+                        <img src="~/img/kitchenware/marta _ ceramic dinnerware collection.jpeg" class="card-img-top img-fluid" alt="Marta Ceramic Dinnerware Collection">
+                        <div class="card-body">
+                            <h5 class="card-title">Marta Ceramic Dinnerware Collection</h5>
+                            <p class="card-text">A ceramic dinnerware collection that brings elegance to your table.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R499</p>
+                            <button class="btn btn-primary" onclick="addToCart('Marta Ceramic Dinnerware Collection')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="349">
+                    <div class="card">
+                        <img src="~/img/kitchenware/next set of 4 clear hollis tall tumbler glasses -  clear.jpeg" class="card-img-top img-fluid" alt="Hollis Tall Tumbler Glasses">
+                        <div class="card-body">
+                            <h5 class="card-title">Hollis Tall Tumbler Glasses</h5>
+                            <p class="card-text">A set of 4 tall tumbler glasses, perfect for everyday use.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R349</p>
+                            <button class="btn btn-primary" onclick="addToCart('Hollis Tall Tumbler Glasses')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="199">
+                    <div class="card">
+                        <img src="~/img/kitchenware/retro mug vertical lines pattern with dish (3 styles) - orange.jpeg" class="card-img-top img-fluid" alt="Retro Mug with Dish">
+                        <div class="card-body">
+                            <h5 class="card-title">Retro Mug</h5>
+                            <p class="card-text">A vintage-style mug with a matching dish in orange.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R199</p>
+                            <button class="btn btn-primary" onclick="addToCart('Retro Mug with Dish')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="4999">
+                    <div class="card">
+                        <img src="~/img/kitchenware/swan espresso.jpeg" class="card-img-top img-fluid" alt="Swan Espresso Maker">
+                        <div class="card-body">
+                            <h5 class="card-title">Swan Espresso Maker</h5>
+                            <p class="card-text">A retro-style espresso maker for the perfect brew.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R4999</p>
+                            <button class="btn btn-primary" onclick="addToCart('Swan Espresso Maker')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-product-type="kitchenware" data-product-price="249">
+                    <div class="card">
+                        <img src="~/img/kitchenware/vintage cocktail glasses_.jpeg" class="card-img-top img-fluid" alt="Vintage Cocktail Glasses">
+                        <div class="card-body">
+                            <h5 class="card-title">Vintage Cocktail Glasses</h5>
+                            <p class="card-text">A set of 2 elegant vintage cocktail glasses.</p>
+                            <p class="card-text"><strong>Category:</strong> Kitchenware</p>
+                            <p class="card-text"><strong>Price:</strong> R249</p>
+                            <!--(Edidiong, 2024)-->
+                            <button class="btn btn-primary" onclick="addToCart('Vintage Cocktail Glasses')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Files -->
+    <script src="assets/bootstrap/js/bootstrap.min.js?h=374d178d651fa0eaf680a1fa7b40c788"></script>
+    <script src="https://cdn.reflowhq.com/v2/toolkit.min.js"></script>
+    <script src="assets/js/script.min.js?h=4733a5aa722c9ef5669b270bcebbcdbf"></script>
+    <script>
+        
+        function updatePriceLabel(value) {
+            document.getElementById('priceRangeLabel').innerText = 'R' + value;
+        }
+        //(Schmedtmann, 2004)
+        function applyFilters() {
+            var productType = document.getElementById('productTypeFilter').value;
+            var maxPrice = document.getElementById('priceRangeFilter').value;
+
+            
+            var products = document.querySelectorAll('.col-lg-4');
+            products.forEach(function (product) {
+                var type = product.getAttribute('data-product-type');
+                var price = parseInt(product.getAttribute('data-product-price'));
+
+                if ((productType === 'all' || type === productType) && price <= maxPrice) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        function applyCategoryFilter(category) {
+            const productTypeFilter = document.getElementById('productTypeFilter');
+            productTypeFilter.value = category;
+            applyFilters();
+        }
+
+        //(Schmedtmann, 2004)
+        //(timw4mail, 2024)
+        function addToCart(productName) {
+            alert(productName + ' has been added to your cart!');
+
+        }
+    </script>
+</body>
